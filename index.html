@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hossam Ahmed | Strategic Leader in Global Connectivity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Chosen Palette: Professional Calm -->
+    <!-- Application Structure Plan: The SPA is designed as a narrative journey through Hossam's career. It starts with a high-level summary and key impact metrics (dashboard) for quick assessment by busy recruiters. An interactive timeline then provides a chronological overview, allowing users to click and deep-dive into specific roles. The extensive Google experience is organized into tabs for clarity. Key achievements are presented with a mix of bolded text and data visualizations to make data digestible and memorable. This structure guides the user from a broad overview to specific details in an engaging, non-linear way, which is more effective than a static document for showcasing impact and expertise. -->
+    <!-- Visualization & Content Choices: 
+    - Report Info: Key career achievements (cost savings, efficiency gains). Goal: Inform/Impress. Viz/Method: Large number "Stat Cards". Interaction: Subtle hover effects. Justification: Grabs immediate attention and highlights quantifiable success. Method: HTML/Tailwind.
+    - Report Info: Career history. Goal: Change/Organize. Viz/Method: Interactive vertical timeline. Interaction: On click, reveals detailed role descriptions below. Justification: Provides a clear, engaging overview of career progression. Method: HTML/CSS/JS.
+    - Report Info: Detailed roles at Google. Goal: Organize. Viz/Method: Tabbed content area. Interaction: Click tabs to switch between role details. Justification: Manages a large amount of related information cleanly without cluttering the page. Method: HTML/CSS/JS.
+    - Report Info: Handover process time reduction and forecast accuracy. Goal: Inform/Compare. Viz/Method: A single "card" per achievement that combines text, a key figure, and a compact bar chart. Interaction: Hover tooltips on charts. Justification: This compact format reduces vertical space and organizes information more logically, making the document more scannable and easier to digest. Library: Chart.js.
+    - Report Info: Skills & Certifications. Goal: Inform. Viz/Method: Grid layout with icons. Interaction: None. Justification: Clean, scannable presentation of qualifications. Method: HTML/Tailwind.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #2c3e50;
+        }
+        .bg-primary { background-color: #F8F7F4; }
+        .bg-secondary { background-color: #FFFFFF; }
+        .text-accent { color: #005f73; }
+        .border-accent { border-color: #005f73; }
+        .btn-primary {
+            background-color: #005f73;
+            color: #FFFFFF;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #003e4d;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #005f73;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #005f73;
+            transition: width 0.3s ease;
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+        .tab-button.active {
+            border-color: #005f73;
+            background-color: #e0f2f1;
+            color: #005f73;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            height: 120px;
+        }
+        .truth-card {
+            background-color: #f0f4f8;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .truth-card:hover {
+            transform: translateY(-5px);
+        }
+        .truth-card.lie {
+            background-color: #f8d7da;
+        }
+        .truth-card.correct {
+            background-color: #d4edda;
+        }
+        .truth-card.incorrect {
+            background-color: #f8d7da;
+        }
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #005f73;
+            margin-right: 1rem;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-primary">
+
+    <nav class="sticky top-0 z-50 bg-secondary/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-xl text-accent">Hossam Ahmed</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#summary" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 active">Summary</a>
+                        <a href="#impact" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Impact</a>
+                        <a href="#experience" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Experience</a>
+                        <a href="#skills" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Skills</a>
+                        <a href="#beyond" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700">Beyond the Resume</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        
+        <section id="summary" class="bg-secondary rounded-lg shadow-lg p-8 mb-12 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Hossam Ahmed</h1>
+            <h2 class="text-xl md:text-2xl text-accent mt-2">Strategic Leader in Internet Connectivity & AI Networking</h2>
+            <div class="flex flex-col sm:flex-row justify-center items-center mt-4 text-gray-600 space-y-2 sm:space-y-0 sm:space-x-4">
+                <a href="mailto:hossama@google.com" class="hover:text-accent transition-colors duration-300">hossama@google.com</a>
+                <span>|</span>
+                <a href="mailto:hossam4408@gmail.com" class="hover:text-accent transition-colors duration-300">hossam4408@gmail.com</a>
+                <span>|</span>
+                <a href="tel:+16508619537" class="hover:text-accent transition-colors duration-300">650-861-9537</a>
+                <span>|</span>
+                <a href="https://www.linkedin.com/in/hossam-ahmed-2a70012" target="_blank" class="text-blue-500 hover:underline transition-colors duration-300">LinkedIn Profile</a>
+            </div>
+            <p class="mt-6 max-w-4xl mx-auto text-gray-600 leading-relaxed">
+                Strategic leader with over 20 years of experience driving transformational change in global internet connectivity and interconnect engineering for WAN and Edge networks. My career is defined by a consistent ability to translate complex challenges into quantifiable business results, including securing hundreds of millions of dollars in cost avoidance and pioneering new processes that reduced manual toil by 94%. With deep expertise in the telecom and peering ecosystems of both North America and the Middle East, I am a proven leader in building and guiding teams through organizational change, partnering with product teams to architect solutions that enabled both Google's internal products and Cloud & AI deals.
+            </p>
+        </section>
+
+        <section id="impact" class="mb-12">
+            <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Career Highlights & Impact</h3>
+             <div class="text-center mb-8 max-w-3xl mx-auto">
+                <p class="text-gray-600">This section provides a snapshot of key quantifiable achievements throughout my career. These metrics represent significant improvements in efficiency, cost savings, and operational excellence.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <p class="text-4xl font-bold text-accent">94%</p>
+                    <p class="text-gray-600 mt-2">Reduction in Manual Toil</p>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <p class="text-4xl font-bold text-accent">$100M+</p>
+                    <p class="text-gray-600 mt-2">Cost Avoidance Secured</p>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <p class="text-4xl font-bold text-accent">55%</p>
+                    <p class="text-gray-600 mt-2">Process Time Reduction</p>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <p class="text-4xl font-bold text-accent">31%</p>
+                    <p class="text-gray-600 mt-2">Increase in Forecast Accuracy</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg font-semibold mb-2 text-accent">Handover Process Turnaround</h4>
+                    <p class="text-gray-700 mb-4">Reduced the average turnaround time for handover from <strong>Design/Architecture to Deployments</strong> by over 50% (from 43 to less than 20 days).</p>
+                    <div class="chart-container">
+                        <canvas id="turnaroundTimeChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg font-semibold mb-2 text-accent">100G Forecast Accuracy</h4>
+                    <p class="text-gray-700 mb-4">Improved forecast accuracy from 56% to 87%, saving significant costs on unneeded hardware builds.</p>
+                    <div class="chart-container">
+                        <canvas id="forecastAccuracyChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg font-semibold mb-2 text-accent">Cost Optimization</h4>
+                    <p class="text-gray-700">Spearheaded an automated material forecasting system that resulted in a <strong>hundreds of millions of dollars reduction</strong> in material forecast and the cancellation of open POs valued in the double-digit millions.</p>
+                </div>
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg font-semibold mb-2 text-accent">Strategic Growth</h4>
+                    <p class="text-gray-700">Architected a solution for direct connectivity with critical enterprise customers, which enabled the timely delivery of <strong>multi-billion dollar AI cloud deals</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="mb-12">
+            <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Professional Experience</h3>
+             <div class="text-center mb-8 max-w-3xl mx-auto">
+                <p class="text-gray-600">My professional journey reflects a consistent path of growth and increasing responsibility. I have led teams and delivered high-impact products at both Google and Orange Business Services. Use the sections below to explore the specifics of my roles and accomplishments at each company.</p>
+            </div>
+            <div class="bg-secondary p-8 rounded-lg shadow-lg">
+                <div class="experience-section mb-8">
+                    <h3 class="text-2xl font-bold text-gray-800">Google <span class="text-gray-500 text-lg font-normal">| 2015 - Present</span></h3>
+                    <div class="mt-4">
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-accent">Tech Lead, Network Architecture and Standards <span class="text-sm text-gray-500 font-normal">| 2024 - Present</span></h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                                <li>Currently serving as a technical lead, driving the strategic vision for network architecture and standards, focusing on future-proofing the network to meet the demands of AI and cloud growth.</li>
+                                <li>Secured approval for the Cross-Site Interconnect (CSI) Dev Entry, working in close partnership with Product and Engineering teams to build a solution that enabled the launch of the first phase on a 10G network and laid the groundwork for future scalability to handle larger/elephant flows.</li>
+                                <li>Authored the business case and drove alignment across multiple organizations to enable 400ZR for the Edge network, a proactive initiative that helped get resources assigned and have a formal New Product Introduction (NPI) team to land it.</li>
+                            </ul>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-accent">Edge-Design Manager <span class="text-sm text-gray-500 font-normal">| 2020 - 2024</span></h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                                <li>Established a new team by creating a clear vision and mission, and guided the team through a significant reorganization process, ensuring a smooth transition and continued high performance.</li>
+                                <li>Led a team of 14 Network Engineers and TPMs to innovate, design, and implement standardized and scalable network architecture.</li>
+                                <li>Transformed the handover process between the Design and Deploy teams, reducing the average turnaround time by over 50% by introducing a structured workflow with programmatic linkage to business requirements.</li>
+                                <li>Spearheaded the initiative to deprecate manual material forecasting, implementing an automated system that resulted in a hundreds of millions of dollars reduction in material forecast and the cancellation of open POs valued in the double-digit millions.</li>
+                                <li>Architected and drove a strategic solution for direct connectivity with critical enterprise customers, which improved cost and reliability by bypassing traditional colocation facilities. This initiative, which included deploying network machines directly on the data center floor, enabled the timely delivery of multi-billion dollar AI cloud deals.</li>
+                            </ul>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-accent">Peering Program Manager <span class="text-sm text-gray-500 font-normal">| 2015 - 2020</span></h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                                <li>Part of the early stages of Google's Edge peering planning team, where we established a team focused on building relationships with the internet and telecom community to spread Google's network presence to improve network reliability and end-user experience.</li>
+                                <li>Drove the launch of low-latency solutions to enable gaming and early Google Cloud offerings in the Middle East region..</li>
+                                <li>Automated peering turn-ups and developed a forecasting model that improved 100G forecast accuracy from 56% to 87%, demonstrating a data-driven approach to capacity planning.</li>
+                                <li>Shifted focus to Africa and the Middle East, spearheading the building of peering points of presence and expanding the global cache program to go deeper into more locations to improve customer experience.</li>
+                                <li>Helped launch key products like YouTube TV and Stadia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-section mb-8 mt-12">
+                    <h3 class="text-2xl font-bold text-gray-800">Orange Business Services <span class="text-gray-500 text-lg font-normal">| 2005 - 2015</span></h3>
+                    <div class="mt-4">
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-accent">Program Manager <span class="text-sm text-gray-500 font-normal">| 2009 - 2015</span></h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                                <li>Managed Orange's Edge network, with full responsibility for the USA footprint including gear installation, circuit build, peering, and migration plans. Additionally, led a nationwide program to optimize S&P (Space and Power) usage and billing across the network.</li>
+                            </ul>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-accent">Manager / Network Engineer <span class="text-sm text-gray-500 font-normal">| 2005 - 2009</span></h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                                <li>Joined Equant as one of the first 50 Network Engineers in its Cairo operations center.</li>
+                                <li>Directly supported multinational clients, monitoring mission-critical sites, improving response times, and running Service Improvement Plans (SIPs) to improve customer experience scores.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-section">
+                    <h3 class="text-2xl font-bold text-gray-800">Site Engineer / Field Engineer <span class="text-gray-500 text-lg font-normal">| 2003 - 2005</span></h3>
+                    <div class="mt-4">
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold text-accent">Site Engineer / Field Engineer <span class="text-sm text-gray-500 font-normal">| 2003 - 2005</span></h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">
+                                <li>Gained hands-on experience with field DCS and onshore drilling operations, including working on light current systems and rolling out Emerson DCS.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="mb-12">
+            <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Technical Skills & Certifications</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <h4 class="text-2xl font-semibold mb-4 text-accent">Cloud & AI Network Architectures</h4>
+                    <ul id="network-skills" class="space-y-2 text-gray-600"></ul>
+                </div>
+                 <div class="bg-secondary p-6 rounded-lg shadow-md">
+                    <h4 class="text-2xl font-semibold mb-4 text-accent">Product & Program Management</h4>
+                    <ul id="tools-skills" class="space-y-2 text-gray-600"></ul>
+                </div>
+            </div>
+             <div class="bg-secondary p-6 rounded-lg shadow-md mt-8">
+                <h4 class="text-2xl font-semibold mb-4 text-accent">Tools & Systems</h4>
+                <ul id="tools-systems" class="space-y-2 text-gray-600"></ul>
+            </div>
+            <div class="bg-secondary p-6 rounded-lg shadow-md mt-8">
+                 <h4 class="text-2xl font-semibold mb-4 text-accent">Education & Certifications</h4>
+                 <div id="education-certifications" class="space-y-4 text-gray-700"></div>
+            </div>
+        </section>
+        
+        <section id="beyond" class="mb-12">
+            <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">Beyond the Resume: My Journey</h3>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute inset-y-0 left-1/2 w-px bg-gray-400 -translate-x-1/2 hidden md:block"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-y-12 md:gap-y-16">
+                    <!-- Milestone 1 -->
+                    <div class="flex items-center md:flex-row-reverse relative md:z-10">
+                        <div class="w-16 h-16 bg-accent text-white flex-shrink-0 rounded-full flex items-center justify-center text-2xl md:ml-4">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md ml-4 md:ml-0 md:mr-4 flex-grow">
+                            <h4 class="text-lg font-semibold mb-2 text-gray-800">Graduation & Early Career</h4>
+                            <p class="text-gray-600"><strong>2003</strong>: Graduated with a Bachelor's in Electronics and Communications Engineering from the city of Alexandria, followed by hands-on field experience in onshore drilling.</p>
+                        </div>
+                    </div>
+                    <!-- Milestone 2 -->
+                    <div class="flex items-center md:flex-row-reverse relative md:z-10 md:mt-20">
+                         <div class="w-16 h-16 bg-accent text-white flex-shrink-0 rounded-full flex items-center justify-center text-2xl md:ml-4">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md ml-4 md:ml-0 md:mr-4 flex-grow">
+                            <h4 class="text-lg font-semibold mb-2 text-gray-800">Early Days at Orange</h4>
+                            <p class="text-gray-600"><strong>2005-2009</strong>: Began my journey at Orange in Cairo as an Operations Network Engineer, eventually becoming a supervisor and gaining experience in change management and leadership.</p>
+                        </div>
+                    </div>
+                    <!-- Milestone 3 -->
+                    <div class="flex items-center relative md:z-10">
+                        <div class="w-16 h-16 bg-accent text-white flex-shrink-0 rounded-full flex items-center justify-center text-2xl md:mr-4">
+                            <i class="fas fa-plane-departure"></i>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md mr-4 flex-grow">
+                            <h4 class="text-lg font-semibold mb-2 text-gray-800">New Horizons</h4>
+                            <p class="text-gray-600"><strong>2009</strong>: My journey with Orange took me to Washington D.C., where I was involved in field deployment and Edge-planning for their US network footprint.</p>
+                        </div>
+                    </div>
+                     <!-- Milestone 4 -->
+                    <div class="flex items-center md:flex-row-reverse relative md:z-10 md:mt-20">
+                         <div class="w-16 h-16 bg-accent text-white flex-shrink-0 rounded-full flex items-center justify-center text-2xl md:ml-4">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md ml-4 md:ml-0 md:mr-4 flex-grow">
+                            <h4 class="text-lg font-semibold mb-2 text-gray-800">Family Milestones</h4>
+                            <p class="text-gray-600"><strong>2011</strong>: The journey of parenthood began with our first child, adding a new dimension to my life's journey.</p>
+                        </div>
+                    </div>
+                    <!-- Milestone 5 -->
+                    <div class="flex items-center relative md:z-10">
+                        <div class="w-16 h-16 bg-accent text-white flex-shrink-0 rounded-full flex items-center justify-center text-2xl md:mr-4">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md mr-4 flex-grow">
+                            <h4 class="text-lg font-semibold mb-2 text-gray-800">The Road to Google</h4>
+                            <p class="text-gray-600"><strong>2015</strong>: My call to Google marked the start of a new chapter in my career, focusing on networking and interconnect at a global scale.</p>
+                        </div>
+                    </div>
+                    <!-- Milestone 6 -->
+                    <div class="flex items-center md:flex-row-reverse relative md:z-10 md:mt-20">
+                         <div class="w-16 h-16 bg-accent text-white flex-shrink-0 rounded-full flex items-center justify-center text-2xl md:ml-4">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <div class="bg-secondary p-6 rounded-lg shadow-md ml-4 md:ml-0 md:mr-4 flex-grow">
+                            <h4 class="text-lg font-semibold mb-2 text-gray-800">More Family Milestones</h4>
+                            <p class="text-gray-600"><strong>2017 & 2021</strong>: The family continued to grow with the arrival of our second and third children, further enriching our lives.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-secondary p-8 rounded-lg shadow-lg mt-12 text-center">
+                <h4 class="text-2xl font-semibold mb-4 text-accent">Two Truths and a Lie</h4>
+                <p class="text-gray-600 mb-6">Click on the statement that you think is a lie.</p>
+                <div id="truths-lie-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="truth-card p-6 rounded-lg shadow-md" data-is-lie="true">
+                        <p class="font-medium text-gray-700">I raced on a Formula One track before!</p>
+                    </div>
+                    <div class="truth-card p-6 rounded-lg shadow-md" data-is-lie="false">
+                        <p class="font-medium text-gray-700">On my first skydive, my main parachute didn’t open and I had to cut and use the emergency one!</p>
+                    </div>
+                    <div class="truth-card p-6 rounded-lg shadow-md" data-is-lie="false">
+                        <p class="font-medium text-gray-700">HR SVP of Google, Laszlo Bock, mentioned me in a LinkedIn post, one week after joining Google!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-secondary p-8 rounded-lg shadow-lg mt-12">
+                <h4 class="text-2xl font-semibold mb-4 text-accent text-center">My Personal Interests & Philosophy</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                     <div class="flex flex-col items-center text-center">
+                        <h5 class="text-xl font-medium mb-2 text-gray-800">Road Biking & Trail Running</h5>
+                        <div class="flex justify-center items-center space-x-4">
+                             <div class="flex flex-col items-center">
+                                <span class="text-5xl text-accent"><i class="fas fa-biking"></i></span>
+                                <p class="text-sm mt-2 text-gray-600">Road Biking</p>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="text-5xl text-accent"><i class="fas fa-running"></i></span>
+                                <p class="text-sm mt-2 text-gray-600">Trail Running</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <h5 class="text-xl font-medium mb-2 text-gray-800">Books & Quotes</h5>
+                        <div class="flex flex-col items-center justify-center p-6 bg-gray-50 rounded-lg shadow-inner w-full h-full">
+                            <blockquote class="text-lg italic text-gray-700 mb-4">"It takes a village!"</blockquote>
+                            <p class="text-gray-600 font-medium">Book: Leaders Eat Last by Simon Sinek</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+    </main>
+    
+    <footer class="bg-gray-800 text-white text-center p-4">
+        <p>&copy; 2025 Hossam Ahmed. Interactive Resume Concept.</p>
+    </footer>
+
+    <script>
+        const experienceData = [
+            {
+                company: "Google",
+                duration: "2015 - Present",
+                roles: [
+                    {
+                        title: "Tech Lead, Network Architecture and Standards",
+                        duration: "2024 - Present",
+                        points: [
+                            "Currently serving as a technical lead, driving the strategic vision for network architecture and standards, focusing on future-proofing the network to meet the demands of AI and cloud growth.",
+                            "Secured approval for the Cross-Site Interconnect (CSI) Dev Entry, working in close partnership with Product and Engineering teams to build a solution that enabled the launch of the first phase on a 10G network and laid the groundwork for future scalability to handle larger/elephant flows.",
+                            "Authored the business case and drove alignment across multiple organizations to enable 400ZR for the Edge network, a proactive initiative that helped get resources assigned and have a formal New Product Introduction (NPI) team to land it."
+                        ]
+                    },
+                    {
+                        title: "Edge-Design Manager",
+                        duration: "2020 - 2024",
+                        points: [
+                            "Established a new team by creating a clear vision and mission, and guided the team through a significant reorganization process, ensuring a smooth transition and continued high performance.",
+                            "Led a team of 14 Network Engineers and TPMs to innovate, design, and implement standardized and scalable network architecture.",
+                            "Transformed the handover process between the Design and Deploy teams, reducing the average turnaround time by over 50% by introducing a structured workflow with programmatic linkage to business requirements.",
+                            "Spearheaded the initiative to deprecate manual material forecasting, implementing an automated system that resulted in a hundreds of millions of dollars reduction in material forecast and the cancellation of open POs valued in the double-digit millions.",
+                            "Architected and drove a strategic solution for direct connectivity with critical enterprise customers, which improved cost and reliability by bypassing traditional colocation facilities. This initiative, which included deploying network machines directly on the data center floor, enabled the timely delivery of multi-billion dollar AI cloud deals."
+                        ]
+                    },
+                    {
+                        title: "Peering Program Manager",
+                        duration: "2015 - 2020",
+                        points: [
+                            "Part of the early stages of Google's Edge peering planning team, where we established a team focused on building relationships with the internet and telecom community to spread Google's network presence to improve network reliability and end-user experience.",
+                            "Drove the launch of low-latency solutions to enable gaming and early Google Cloud offerings in the Middle East region..",
+                            "Automated peering turn-ups and developed a forecasting model that improved 100G forecast accuracy from 56% to 87%, saving significant costs on unneeded hardware builds.",
+                            "Shifted focus to Africa and the Middle East, spearheading the building of peering points of presence and expanding the global cache program to go deeper into more locations to improve customer experience.",
+                            "Helped launch key products like YouTube TV and Stadia."
+                        ]
+                    }
+                ]
+            },
+            {
+                company: "Orange Business Services",
+                duration: "2005 - 2015",
+                roles: [
+                    {
+                        title: "Program Manager",
+                        duration: "2009 - 2015",
+                        points: [
+                            "Managed Orange's Edge network, with full responsibility for the USA footprint including gear installation, circuit build, peering, and migration plans.",
+                            "Additionally, led a nationwide program to optimize S&P (Space and Power) usage and billing across the network."
+                        ]
+                    },
+                    {
+                        title: "Manager / Network Engineer",
+                        duration: "2005 - 2009",
+                        points: [
+                            "Joined Equant as one of the first 50 Network Engineers in its Cairo operations center.",
+                            "Directly supported multinational clients, monitoring mission-critical sites, improving response times, and running Service Improvement Plans (SIPs) to improve customer experience scores."
+                        ]
+                    }
+                ]
+            },
+            {
+                company: "Site Engineer / Field Engineer",
+                duration: "2003 - 2005",
+                roles: [
+                     {
+                        title: "Site Engineer / Field Engineer",
+                        duration: "2003 - 2005",
+                        points: ["Gained hands-on experience with field DCS and onshore drilling operations, including working on light current systems and rolling out Emerson DCS."]
+                    }
+                ]
+            }
+        ];
+
+        const skillsData = {
+            network: ["Network Architecture & Engineering", "Traffic Management", "Network Topology", "Automated Workflows", "Network Reliability", "Optical Networking"],
+            product: ["Product Strategy Influence", "Roadmap Development", "End-to-End Product Enablement", "Change Management", "Stakeholder Management"],
+            tools: ["Digital Control Systems", "Process Improvement", "Capacity Planning", "Material Forecasting", "Program Management", "Peering and Interconnect Strategy"],
+            certifications: ["PMP", "ITIL® Expert 2011", "COBIT® 5", "CCNA", "Change Management Practitioner", "CCNP (Routing & Switching)."]
+        };
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const experienceContainer = document.getElementById('experience-content');
+            
+            let contentHtml = '';
+            experienceData.forEach(company => {
+                contentHtml += `<div class="experience-section mb-8">
+                                    <h3 class="text-2xl font-bold text-gray-800">${company.company} <span class="text-gray-500 text-lg font-normal">| ${company.duration}</span></h3>
+                                    <div class="mt-4">`;
+                company.roles.forEach(role => {
+                    contentHtml += `<div class="mb-6">
+                                        <h4 class="text-xl font-semibold text-accent">${role.title} <span class="text-sm text-gray-500 font-normal">| ${role.duration}</span></h4>
+                                        <ul class="list-disc list-inside space-y-2 text-gray-600 mt-2">`;
+                    role.points.forEach(point => {
+                        contentHtml += `<li>${point}</li>`;
+                    });
+                    contentHtml += `</ul></div>`;
+                });
+                contentHtml += `</div></div>`;
+            });
+            experienceContainer.innerHTML = contentHtml;
+
+
+            function renderSkills(skillList, elementId) {
+                const ul = document.getElementById(elementId);
+                let listHtml = '';
+                skillList.forEach(skill => {
+                    listHtml += `<li class="flex items-center"><span class="text-accent mr-2">◆</span>${skill}</li>`
+                });
+                ul.innerHTML = listHtml;
+            }
+
+            renderSkills(skillsData.network, 'network-skills');
+            renderSkills(skillsData.product, 'tools-skills');
+            renderSkills(skillsData.tools, 'tools-systems');
+            
+
+            const eduContainer = document.getElementById('education-certifications');
+            let eduHtml = '<div><p class="font-semibold text-gray-800">Bachelor of Electronics and Communications Engineering</p><p class="text-gray-600">Graduated 2003</p></div>';
+            eduHtml += '<div><p class="font-semibold text-gray-800">Executive Certificate in Organizational Consulting and Change Leadership</p><p class="text-gray-600">Georgetown University</p></div>';
+            eduHtml += '<div><p class="font-semibold text-gray-800">Certifications:</p><p class="text-gray-600">PMP, ITIL® Expert 2011, COBIT® 5, CCNA, Change Management Practitioner, CCNP (Routing & Switching).</p></div>';
+            eduContainer.innerHTML = eduHtml;
+
+            new Chart(document.getElementById('turnaroundTimeChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Before', 'After'],
+                    datasets: [{
+                        label: 'Turnaround Time (Days)',
+                        data: [43, 19],
+                        backgroundColor: ['rgba(255, 159, 64, 0.6)', 'rgba(75, 192, 192, 0.6)'],
+                        borderColor: ['rgba(255, 159, 64, 1)', 'rgba(75, 192, 192, 1)'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, max: 50, display: false } },
+                    plugins: { legend: { display: false } },
+                    layout: { padding: { top: 10, bottom: 10 } }
+                }
+            });
+
+            new Chart(document.getElementById('forecastAccuracyChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Previous', 'Improved'],
+                    datasets: [{
+                        label: 'Forecast Accuracy (%)',
+                        data: [56, 87],
+                        backgroundColor: ['rgba(255, 99, 132, 0.6)', 'rgba(54, 162, 235, 0.6)'],
+                        borderColor: ['rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, max: 100, display: false } },
+                    plugins: { legend: { display: false } },
+                    layout: { padding: { top: 10, bottom: 10 } }
+                }
+            });
+            
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('main section');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 80) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            document.querySelectorAll('.truth-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    if (this.dataset.isLie === 'true') {
+                        this.classList.add('incorrect');
+                        const p = this.querySelector('p');
+                        p.textContent += ' - That\'s the lie!';
+                    } else {
+                        this.classList.add('correct');
+                        const p = this.querySelector('p');
+                        p.textContent += ' - That\'s a truth!';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
